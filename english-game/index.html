@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لعبة الإنجليزي – بيتي الجديد 🏠</title>
+<meta name="claude:search" content="Arabic educational English game for kids about houses and buildings. Players study vocabulary with pictures and sound, then play matching, fill-in-the-blank, spelling and grammar (will vs going to) levels and a final test. Soft pastel colorful design, similar to a school quiz app.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#eef2ff;--bg2:#fdf2f8;--ink:#2d3050;--mut:#6b6f8f;--pri:#6c63ff;--pri2:#8f88ff;--ok:#2fbf8f;--okbg:#e6f8f1;--bad:#f0616d;--badbg:#fdecee;--card:#fff;--soft:#f4f5ff;--line:#dfe3ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));min-height:100vh;font-size:19px;line-height:1.6}
+#app{max-width:720px;margin:0 auto;padding:16px 14px 60px}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:800}
+button{font-family:inherit;cursor:pointer}
+.hero{text-align:center;padding:18px 10px 6px}
+.hero .mascot{font-size:64px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hero h1{margin:4px 0;font-size:30px;color:var(--pri)}
+.hero p{margin:0;color:var(--mut)}
+.total{display:inline-block;margin-top:12px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 18px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px}
+.lvl{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 8px;text-align:center;box-shadow:0 4px 14px rgba(108,99,255,.08);transition:.15s;color:var(--ink)}
+.lvl:active{transform:scale(.96)}
+.lvl:hover{border-color:var(--pri2)}
+.lvl .ic{font-size:38px}
+.lvl .no{font-size:13px;color:var(--mut);font-weight:700}
+.lvl .tt{font-weight:800;font-size:17px}
+.lvl .st{font-size:18px;letter-spacing:2px;min-height:28px}
+.lvl.big{grid-column:1/-1;background:linear-gradient(135deg,#fff7e0,#ffeaf3);border-color:#ffd98a}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.back{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-weight:800;color:var(--ink);white-space:nowrap}
+.bar{flex:1;height:14px;background:#fff;border:2px solid var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri2),var(--ok));border-radius:99px;transition:width .35s}
+.card{background:var(--card);border-radius:24px;padding:20px 18px;box-shadow:0 8px 24px rgba(108,99,255,.12);border:2px solid var(--line)}
+.tag{display:inline-block;direction:ltr;text-align:left;background:var(--soft);color:var(--pri);font-weight:800;border-radius:99px;padding:2px 14px;font-size:15px}
+.emoji{font-size:72px;text-align:center;line-height:1.2;margin:8px 0}
+.prompt{font-size:23px;text-align:center;margin:6px 0}
+.prompt .en{font-size:24px}
+.blank{color:var(--pri);letter-spacing:2px}
+.ar{text-align:center;color:var(--mut);font-size:17px;margin-bottom:6px}
+.snd{background:var(--soft);border:2px solid var(--line);border-radius:50%;width:46px;height:46px;font-size:22px;vertical-align:middle;margin:0 6px}
+.snd:active{transform:scale(.9)}
+.opts{display:grid;gap:12px;margin-top:16px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{background:#fff;border:2px solid var(--line);border-radius:18px;padding:13px 10px;font-size:21px;color:var(--ink);font-weight:800;text-align:center;direction:ltr;transition:.12s}
+.opt small{display:block;direction:rtl;font-weight:400;font-size:14px;color:var(--mut)}
+.opt:active{transform:scale(.97)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:#13795a}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:#b3303c;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:14px;border-radius:16px;padding:12px 14px;display:none;text-align:center}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:#13795a}
+.fb.bad{background:var(--badbg);color:#a52b37}
+.fb .why{display:block;color:var(--ink);font-size:17px;margin-top:4px}
+.go{display:block;width:100%;margin-top:14px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;border-radius:18px;padding:14px;font-size:21px;font-weight:800;box-shadow:0 6px 16px rgba(108,99,255,.3)}
+.go.sec{background:#fff;color:var(--pri);border:2px solid var(--line);box-shadow:none}
+.slots{display:flex;gap:8px;justify-content:center;direction:ltr;margin:14px 0;flex-wrap:wrap}
+.slot{width:44px;height:54px;border-bottom:4px solid var(--pri2);background:var(--soft);border-radius:10px 10px 0 0;font-size:30px;font-weight:800;text-align:center;line-height:54px;color:var(--pri)}
+.slots.ok .slot{background:var(--okbg);color:#13795a;border-color:var(--ok)}
+.slots.bad{animation:shake .35s}
+.slots.bad .slot{background:var(--badbg);color:#b3303c;border-color:var(--bad)}
+.tiles{display:flex;gap:10px;justify-content:center;direction:ltr;flex-wrap:wrap;margin-top:8px}
+.tile{width:54px;height:58px;font-size:28px;font-weight:800;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.tile:disabled{opacity:.25}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.pcol{display:grid;gap:10px;align-content:start}
+.pb{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 8px;font-size:18px;font-weight:800;color:var(--ink);min-height:58px}
+.pb.en2{direction:ltr}
+.pb.sel{border-color:var(--pri);background:var(--soft);box-shadow:0 0 0 3px rgba(108,99,255,.2)}
+.pb.done{background:var(--okbg);border-color:var(--ok);color:#13795a;opacity:.75}
+.pb.wrong{animation:shake .35s;border-color:var(--bad)}
+.sec-t{font-size:22px;font-weight:800;margin:22px 0 10px;color:var(--pri)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.wc{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 6px;text-align:center;color:var(--ink);font-size:16px}
+.wc .e1{font-size:34px}
+.wc .w1{font-size:20px;font-weight:800;direction:ltr;display:block;unicode-bidi:isolate}
+.wc .p1{color:var(--pri);font-weight:700;font-size:15px}
+.wc .a1{color:var(--mut);font-size:15px}
+.wc:active{background:var(--soft)}
+.sent{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:10px;display:flex;gap:10px;align-items:center;color:var(--ink);text-align:right;width:100%}
+.sent .t{flex:1}
+.sent .t .en{font-size:19px}
+.sent .t span.a{display:block;color:var(--mut);font-size:15px}
+.rule{background:linear-gradient(135deg,#eef2ff,#f6f0ff);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:12px}
+.rule b{color:var(--pri)}
+.rule ul{margin:6px 0 0;padding-inline-start:22px}
+.end{text-align:center}
+.end .stars{font-size:48px;letter-spacing:6px;margin:6px 0}
+.end h2{margin:4px 0;color:var(--pri)}
+.cf{position:fixed;top:-40px;animation:fall linear forwards;z-index:99;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.note{font-size:14px;color:var(--mut);text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============ أدوات عامة ============ */
+const app=document.getElementById('app');
+let save={};try{save=JSON.parse(localStorage.getItem('hq')||'{}')}catch(e){}
+const persist=()=>{try{localStorage.setItem('hq',JSON.stringify(save))}catch(e){}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pickN=(a,n)=>shuffle(a).slice(0,n);
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+let ac;
+function beep(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);const t=ac.currentTime;o.frequency.setValueAtTime(ok?600:210,t);if(ok)o.frequency.setValueAtTime(900,t+.12);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.start();o.stop(t+.35)}catch(e){}}
+function confetti(n=34){const em=['🎉','⭐','✨','🌟','🎈'];for(let i=0;i<n;i++){const s=document.createElement('span');s.className='cf';s.textContent=em[i%em.length];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(1.6+Math.random()*1.6)+'s';s.style.fontSize=(16+Math.random()*20)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),3400)}}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s)speak(s.dataset.say)});
+const stars=n=>'⭐'.repeat(n)+'☆'.repeat(3-n);
+
+/* ============ البيانات (من ورقة الاختبار) ============ */
+const W=[
+{e:'entrance',a:'مدخل',p:'إنترنس',i:'🚪'},
+{e:'materials',a:'مواد البناء',p:'ماتيريالز',i:'🧱'},
+{e:'key',a:'مفتاح',p:'كي',i:'🔑'},
+{e:'architect',a:'مهندس معماري',p:'آركيتكت',i:'📐'},
+{e:'measurements',a:'مقاسات',p:'ميجرمنتس',i:'📏'},
+{e:'builders',a:'البنّاؤون (عمّال البناء)',p:'بيلدرز',i:'👷'},
+{e:'concrete',a:'خرسانة (إسمنت)',p:'كونكريت',i:'🏗️'},
+{e:'steel',a:'حديد (فولاذ)',p:'ستيل',i:'⚙️'},
+{e:'glass',a:'زجاج',p:'قلاس',i:'🪟'},
+{e:'wood',a:'خشب',p:'وود',i:'🪵'},
+{e:'garden',a:'حديقة',p:'قاردن',i:'🌳'},
+{e:'fridge',a:'ثلاجة',p:'فريج',i:'🧊'},
+{e:'oven',a:'فرن',p:'أفن',i:'🔥'},
+{e:'mat',a:'سجادة الباب (ممسحة)',p:'مات',i:'🟫'},
+{e:'bed',a:'سرير',p:'بيد',i:'🛏️'},
+{e:'shelf',a:'رف',p:'شيلف',i:'📚'},
+{e:'cushion',a:'وسادة (مخدّة)',p:'كوشن',i:'🛋️'},
+{e:'screen',a:'شاشة',p:'سكرين',i:'📺'},
+{e:'layout',a:'مخطط (تصميم البيت)',p:'ليآوت',i:'🗺️'},
+{e:'slide',a:'زحليقة',p:'سلايد',i:'🛝'},
+{e:'gate',a:'بوابة',p:'قيت',i:'🚧'},
+{e:'corner',a:'زاوية (ركن)',p:'كورنر',i:'📍'},
+{e:'stairs',a:'درج',p:'ستيرز',i:'🪜'},
+{e:'stadium',a:'ملعب (استاد)',p:'ستيديوم',i:'🏟️'},
+{e:'haunted',a:'مسكون (بيت أشباح)',p:'هانتد',i:'👻'},
+{e:'racoon',a:'راكون',p:'راكون',i:'🦝'},
+{e:'Wi-Fi',a:'واي فاي (إنترنت لاسلكي)',p:'واي فاي',i:'📶'},
+{e:'new',a:'جديد',p:'نيو',i:'🆕'},
+{e:'old',a:'قديم',p:'أولد',i:'👴'},
+{e:'small',a:'صغير',p:'سمول',i:'🐜'},
+{e:'big',a:'كبير',p:'بيق',i:'🐘'},
+{e:'empty',a:'فارغ',p:'إمبتي',i:'🫙'},
+{e:'full',a:'ممتلئ',p:'فُل',i:'🍯'},
+{e:'different',a:'مختلف',p:'ديفرنت',i:'🔀'},
+{e:'same',a:'نفس الشيء (متشابه)',p:'سيم',i:'🟰'}
+];
+const G=n=>W.find(w=>w.e===n);
+const GROUPS=[
+['🏠 البيت والبناء',['entrance','materials','key','architect','measurements','builders','concrete','steel','glass','wood','garden']],
+['🛋️ أغراض وأماكن',['fridge','oven','mat','bed','shelf','cushion','screen','layout','slide','gate','corner','stairs','stadium','haunted','racoon','Wi-Fi']],
+['↔️ الأضداد (عكس الكلمة)',['new','old','small','big','empty','full','different','same']]
+];
+const SENT=[
+['You go through this to enter a place or building.','تدخل منه إلى مكان أو مبنى (entrance)'],
+['You use them to build houses.','تستخدمها لبناء البيوت (materials)'],
+['You need this to unlock the door to your house.','تحتاجه لفتح باب بيتك (key)'],
+['This professional designs houses and buildings.','هذا المحترف يصمّم البيوت والمباني (architect)'],
+['These are numbers that express the size of a room.','هذه أرقام تعبّر عن حجم الغرفة (measurements)'],
+['It is a fridge.','هذه ثلاجة.'],
+['The key is under the mat.','المفتاح تحت السجادة.'],
+['It is a cushion.','هذه وسادة.'],
+['The builders need glass.','البنّاؤون يحتاجون زجاجًا.'],
+['Who designs houses? → An architect.','من يصمّم البيوت؟ ← مهندس معماري.'],
+['What does your ideal home look like? → Big and has a garden.','كيف يبدو بيتك المثالي؟ ← كبير وفيه حديقة.'],
+['What materials will the builders use? → Concrete and steel.','ما المواد التي سيستخدمها البنّاؤون؟ ← خرسانة وحديد.'],
+["Do you think houses will be designed in the same way in the future? → No, I don't.",'هل تعتقد أن البيوت ستُصمَّم بنفس الطريقة مستقبلًا؟ ← لا، لا أعتقد.'],
+['I will order a pizza.','سأطلب بيتزا.'],
+['She is going to come to my house after school.','ستأتي إلى بيتي بعد المدرسة.'],
+['I will take you to the hospital right now.','سآخذك إلى المستشفى الآن.'],
+['He is going to play basketball tomorrow.','سيلعب كرة السلة غدًا.']
+];
+
+/* ============ مولّدات الأسئلة ============ */
+const FILL=[
+['entrance','You go through this to enter a place or building.','تدخل منه إلى مكان أو مبنى'],
+['materials','You use them to build houses.','تستخدمها لبناء البيوت'],
+['key','You need this to unlock the door to your house.','تحتاجه لفتح باب بيتك'],
+['architect','This professional designs houses and buildings.','هذا المحترف يصمّم البيوت والمباني'],
+['measurements','These are numbers that express the size of a room.','أرقام تعبّر عن حجم الغرفة']
+];
+const mkFill=()=>FILL.map(([w,d,ar],i)=>({tag:'C- Fill in the blanks with the words from the box',emoji:'',prompt:'<span class="en" style="font-weight:700">'+(i+1)+'- <span class="blank">______</span> : '+d+'</span>',ar:ar,opts:['key','architect','entrance','measurements','materials'],ans:w,say:w+'. '+d,why:'الكلمة: '+w+' = '+G(w).a}));
+
+const PIC=[
+['🧊','It is a fridge.','It is an oven.','هذه ثلاجة (fridge) وليست فرن (oven)'],
+['🔑 ⬇️ 🟫','The key is under the mat.','The key is under the bed.','المفتاح تحت السجادة (mat) وليس تحت السرير (bed)'],
+['🛋️','It is a cushion.','It is a shelf.','هذه وسادة (cushion) وليست رف (shelf)'],
+['👷🪟','The builders need glass.','The builders need wood.','البنّاؤون يحملون زجاجًا (glass) وليس خشبًا (wood)']
+];
+const PICO=[['It is an oven.','It is a fridge.'],['The key is under the mat.','The key is under the bed.'],['It is a shelf.','It is a cushion.'],['The builders need wood.','The builders need glass.']];
+const mkPic=()=>PIC.map(([em,ok,no,why],i)=>({tag:'A- Read the sentences then match them with the correct pictures',emoji:em,prompt:'أي جملة تناسب الصورة؟',ar:'',opts:PICO[i],ans:ok,say:ok,why:why,two:true}));
+
+const QA=[
+['Who designs houses?','من يصمّم البيوت؟','An architect.','مهندس معماري','Who = من → الجواب شخص'],
+['What does your ideal home look like?','كيف يبدو بيتك المثالي؟','Big and has a garden.','كبير وفيه حديقة','look like = شكله كيف → وصف'],
+['What materials will the builders use?','ما المواد التي سيستخدمها البنّاؤون؟','Concrete and steel.','خرسانة وحديد','materials = مواد → خرسانة وحديد'],
+['Do you think houses will be designed in the same way in the future?','هل تعتقد أن البيوت ستُصمَّم بنفس الطريقة مستقبلًا؟',"No, I don't.",'لا، لا أعتقد','سؤال يبدأ بـ Do → الجواب Yes أو No']
+];
+const mkQAmc=()=>shuffle(QA).map(([q,qa,a,aa,why])=>({tag:'سؤال وجواب',emoji:'❓',prompt:'<span class="en">'+q+'</span>',ar:qa,opts:shuffle(QA.map(x=>x[2])),ans:a,say:q+' '+a,why:why+' ← '+aa,sayPrompt:q}));
+
+const OPP=[['new','old'],['small','big'],['empty','full'],['different','same']];
+const mkOpp=()=>OPP.map(([w,o],i)=>({tag:'B- Write the opposite of the following words',emoji:'',prompt:'<span class="en">'+(i+1)+'- '+w+' ≠ <span class="blank">______</span></span>',ar:G(w).a+' ← عكسها؟',opts:shuffle(OPP.map(x=>x[1])),ans:o,say:w+' is the opposite of '+o,sayPrompt:w,why:w+' ('+G(w).a+') عكسها '+o+' ('+G(o).a+')'}));
+
+const GR=[
+['I will ___ a pizza.',['order','orders','ordered'],'order','بعد will نكتب الفعل كما هو بدون أي تغيير: will order','I will order a pizza.'],
+['She is going to ___ to my house after school.',['comes','come','came'],'come','بعد going to نكتب الفعل كما هو: going to come','She is going to come to my house after school.'],
+['I ___ take you to the hospital right now.',['am going to','will'],'will','right now = الآن، قرار سريع → will','I will take you to the hospital right now.'],
+['He ___ play basketball tomorrow.',['is going to','will'],'is going to','tomorrow = غدًا، خطة → is going to','He is going to play basketball tomorrow.']
+];
+const mkGr=()=>GR.map(([p,o,a,why,say],i)=>({tag:'V. Grammar — A- Choose the correct answer',emoji:'',prompt:'<span class="en">'+(i+1)+'. '+p.replace('___','<span class="blank">______</span>')+'</span>',ar:'اختر الإجابة الصحيحة',opts:o,ans:a,say:say,why:why,two:o.length==2}));
+
+const VOC=['Wi-Fi','racoon','stairs','stadium','haunted'];
+const mkVoc=()=>VOC.map((w,i)=>({tag:'VI. Vocabulary — A- Write the words under the correct pictures',emoji:G(w).i,prompt:'ما اسم هذه الصورة؟',ar:'',opts:['stadium','stairs','Wi-Fi','haunted','racoon'],ans:w,say:w,why:G(w).e+' = '+G(w).a+' (تُنطق: '+G(w).p+')'}));
+
+const ORT=[['screen','s_reen','c',['c','k','s','z']],['layout','la_out','y',['y','i','e','a']],['slide','sli_e','d',['d','t','b','g']],['gate','g_te','a',['a','e','o','i']],['corner','co_ner','r',['r','l','n','m']],['shelf','she_f','l',['l','i','t','r']],['oven','o_en','v',['v','b','f','w']]];
+const mkOrt=()=>ORT.map(([w,b,l,o])=>({tag:'VII. Orthography — A- Fill in the missing letters',emoji:G(w).i,prompt:'<span class="en">'+b.replace('_','<span class="blank">_</span>')+'</span>',ar:G(w).a,opts:o,ans:l,say:w,sayPrompt:w,why:'الكلمة كاملة: '+w+' ('+G(w).a+')'}));
+
+const BUILD=['entrance','architect','materials','measurements','screen','layout','stadium','haunted','stairs','racoon','shelf','corner'];
+const mkBuild=()=>pickN(BUILD,8).map(w=>({type:'build',tag:'ركّب الكلمة',word:w,emoji:G(w).i,ar:G(w).a,p:G(w).p}));
+
+const mkFinal=()=>{const pool=[...mkFill(),...mkPic(),...mkQAmc(),...mkOpp(),...mkGr(),...mkVoc(),...mkOrt()];return pickN(pool,20).map(q=>({...q,tag:'الاختبار الكبير 🏆'}))};
+
+/* ============ المراحل ============ */
+const wordGrid=ns=>'<div class="wgrid">'+ns.map(n=>{const w=G(n);return `<button class="wc" data-say="${w.e}"><div class="e1">${w.i}</div><span class="w1">${w.e}</span><div class="p1">${w.p}</div><div class="a1">${w.a}</div></button>`}).join('')+'</div>';
+const sentList=(a,b)=>SENT.slice(a,b).map(([e,ar])=>`<button class="sent" data-say="${e.replace('→','')}"><span style="font-size:24px">🔊</span><span class="t"><span class="en">${e}</span><span class="a">${ar}</span></span></button>`).join('');
+const RULE_NOW=`<div class="rule"><b>will</b> = قرار سريع أو عرض مساعدة (الآن)<ul><li>I <b class="en">will</b> take you to the hospital <b class="en">right now</b>.</li><li>الكلمة السرّية: <span class="en">right now</span></li></ul></div>`;
+const RULE_PLAN=`<div class="rule"><b>is / am / are going to</b> = خطة (غدًا، بعد المدرسة)<ul><li>He <b class="en">is going to</b> play basketball <b class="en">tomorrow</b>.</li><li>الكلمات السرّية: <span class="en">tomorrow</span> ، <span class="en">after school</span></li></ul></div>`;
+const RULE_VERB=`<div class="rule"><b>بعد will وبعد going to</b> نكتب الفعل كما هو بدون تغيير<ul><li>I will <b class="en">order</b> (ليس orders ولا ordered)</li><li>She is going to <b class="en">come</b> (ليس comes ولا came)</li></ul></div>`;
+const RULE_Q=`<div class="rule"><b>كلمة بداية السؤال تدلّك على الجواب</b><ul><li><span class="en">Who</span> = من ← شخص (An architect)</li><li><span class="en">What</span> = ماذا ← شيء (Concrete and steel)</li><li><span class="en">Do you...?</span> ← Yes أو No</li></ul></div>`;
+const H=t=>`<div class="sec-t">${t}</div>`;
+const LEVELS=[
+{id:'g1',ic:'✏️',t:'املأ الفراغ',sub:'الورقة 1',study:()=>H('🏠 الكلمات الخمس')+wordGrid(['entrance','materials','key','architect','measurements'])+H('💬 معنى كل كلمة')+sentList(0,5),start:()=>runQuiz('g1','املأ الفراغ',mkFill)},
+{id:'g2',ic:'🧩',t:'الجملة والصورة',sub:'الورقة 2',study:()=>H('🛋️ كلمات الصور')+wordGrid(['fridge','oven','mat','bed','cushion','shelf','glass','wood','builders'])+H('💬 الجمل')+sentList(5,9),start:()=>runQuiz('g2','الجملة والصورة',mkPic)},
+{id:'g3',ic:'💬',t:'وصّل السؤال بالجواب',sub:'الورقة 3',study:()=>H('💬 الأسئلة والأجوبة')+sentList(9,13)+RULE_Q+H('🏗️ كلمات مهمة')+wordGrid(['architect','concrete','steel','garden','builders']),start:()=>runPairs('g3','General Questions — A- Match the questions with the correct answers',()=>QA.map(x=>({l:x[0]+'<small style="display:block;font-weight:400;font-size:13px;color:#6b6f8f;direction:rtl">'+x[1]+'</small>',r:x[2],en:true,enR:true,say:x[0]+' '+x[2]})),[1,2,3,0])},
+{id:'g4',ic:'↔️',t:'عكس الكلمة',sub:'الورقة 4',study:()=>H('↔️ كل كلمة وعكسها')+wordGrid(['new','old','small','big','empty','full','different','same']),start:()=>runQuiz('g4','عكس الكلمة',mkOpp)},
+{id:'g5',ic:'⭐',t:'القواعد والكلمات والإملاء',sub:'الورقة 5',study:()=>H('✍️ قواعد سهلة')+RULE_NOW+RULE_PLAN+RULE_VERB+sentList(13,17)+H('🖼️ كلمات الصور')+wordGrid(['Wi-Fi','racoon','stairs','stadium','haunted'])+H('🔤 كلمات الحروف الناقصة')+wordGrid(['screen','layout','slide','gate','corner','shelf','oven'])+'<div class="rule"><b>ملاحظة</b>: كتبنا racoon كما هي في ورقة الاختبار، وكتابتها الصحيحة عادةً raccoon.</div>',start:()=>runQuiz('g5','القواعد والكلمات والإملاء',()=>[...mkGr(),...mkVoc(),...mkOrt()])}
+];
+function openGame(i){
+ const l=LEVELS[i];
+ app.innerHTML=`<div class="top"><button class="back" id="bk">🏠 الرئيسية</button></div><div class="hero" style="padding-top:0"><h1>${l.ic} ${l.t}</h1><p>ذاكري أول، واضغطي على أي بطاقة لتسمعي 🔊</p></div>${l.study()}<button class="go" id="st">ابدئي اللعب 🎮</button>`;
+ document.getElementById('bk').onclick=home;document.getElementById('st').onclick=l.start;window.scrollTo(0,0);
+}
+function home(){
+ const tot=Object.values(save).reduce((a,b)=>a+b,0);
+ app.innerHTML=`<div class="hero"><div class="mascot">🦉</div><h1>بيتي الجديد 🏠</h1><p>٥ ألعاب بنفس ترتيب الورقة. العبي واحدة واحدة!</p><div class="total">⭐ نجومك: ${tot} من ${LEVELS.length*3}</div></div>
+ <div class="grid" style="grid-template-columns:1fr">${LEVELS.map((l,i)=>`<button class="lvl" data-i="${i}" style="display:flex;align-items:center;gap:14px;text-align:right;padding:14px 18px"><span class="ic">${l.ic}</span><span style="flex:1"><span class="no" style="display:block">اللعبة ${i+1} • ${l.sub}</span><span class="tt">${l.t}</span></span><span class="st">${stars(save[l.id]||0)}</span></button>`).join('')}</div>
+ <p class="note">اضغطي 🔊 لتسمعي النطق بالإنجليزي.</p>`;
+ app.querySelectorAll('.lvl').forEach(b=>b.onclick=()=>openGame(+b.dataset.i));
+ window.scrollTo(0,0);
+}
+
+/* ============ محرك الاختبارات ============ */
+function runQuiz(id,title,mk){
+ const qs=mk();const total=qs.length;let queue=[...qs],done=0,first=0;
+ function render(){
+  if(!queue.length)return finish(id,title,first,total,()=>runQuiz(id,title,mk));
+  const q=queue[0],pct=Math.round(done/total*100);
+  let body;
+  if(q.type==='build'){
+   body=`<div class="emoji">${q.emoji}</div><div class="prompt"><button class="snd" data-say="${q.word}">🔊</button></div><div class="ar">${q.ar} — تُنطق: ${q.p}</div><div class="slots" id="sl"></div><div class="tiles" id="tl"></div><button class="go sec" id="clr">مسح 🔄</button>`;
+  }else{
+   body=`${q.emoji?`<div class="emoji">${q.emoji}</div>`:''}<div class="prompt">${q.prompt}${q.sayPrompt?` <button class="snd" data-say="${q.sayPrompt}">🔊</button>`:''}</div><div class="ar">${q.ar||''}</div><div class="opts ${q.two?'two':''}">${q.opts.map(o=>`<button class="opt" data-o="${encodeURIComponent(o)}">${o}</button>`).join('')}</div>`;
+  }
+  app.innerHTML=`<div class="top"><button class="back" id="bk">🏠</button><div class="bar"><i style="width:${pct}%"></i></div><b>${done}/${total}</b></div><div class="card"><span class="tag">${q.tag}</span>${body}<div class="fb" id="fb"></div><button class="go" id="nx" style="display:none">التالي ⬅</button></div>`;
+  document.getElementById('bk').onclick=home;
+  const fb=document.getElementById('fb'),nx=document.getElementById('nx');
+  const succeed=()=>{beep(true);if(!q.retry&&!q.failed)first++;done++;queue.shift();nx.style.display='block';nx.onclick=render;};
+  if(q.type==='build'){
+   const word=q.word,sl=document.getElementById('sl'),tl=document.getElementById('tl');let picked=[];
+   const letters=shuffle(word.split('').map((c,i)=>({c,i})));
+   const draw=()=>{sl.innerHTML=word.split('').map((_,i)=>`<div class="slot">${picked[i]!==undefined?letters.find(l=>l.i===picked[i]).c:''}</div>`).join('');tl.innerHTML=letters.map(l=>`<button class="tile" data-i="${l.i}" ${picked.includes(l.i)?'disabled':''}>${l.c}</button>`).join('');
+    tl.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{picked.push(+b.dataset.i);draw();if(picked.length===word.length)check()})};
+   const check=()=>{const got=picked.map(i=>letters.find(l=>l.i===i).c).join('');
+    if(got.toLowerCase()===word.toLowerCase()){sl.classList.add('ok');tl.querySelectorAll('button').forEach(b=>b.disabled=true);document.getElementById('clr').style.display='none';fb.className='fb show ok';fb.innerHTML='👏 أحسنتِ! <b class="en">'+word+'</b>';speak(word);confetti(10);succeed()}
+    else{q.failed=true;beep(false);sl.classList.add('bad');setTimeout(()=>{sl.classList.remove('bad');picked=[];draw()},700)}};
+   document.getElementById('clr').onclick=()=>{picked=[];draw()};draw();
+  }else{
+   let locked=false;
+   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;locked=true;const o=decodeURIComponent(b.dataset.o),ok=o===q.ans;
+    app.querySelectorAll('.opt').forEach(x=>{if(decodeURIComponent(x.dataset.o)===q.ans)x.classList.add('ok')});
+    if(ok){fb.className='fb show ok';fb.innerHTML='👏 أحسنتِ! إجابة صحيحة'+(q.why?`<span class="why">${q.why}</span>`:'');confetti(8);succeed()}
+    else{b.classList.add('bad');beep(false);fb.className='fb show bad';fb.innerHTML='❌ الصحيح: <b class="en">'+q.ans+'</b>'+(q.why?`<span class="why">${q.why}</span>`:'')+'<span class="why">بنعيد هذا السؤال بعدين 😉</span>';q.retry=true;queue.push(queue.shift());nx.style.display='block';nx.onclick=render}
+    speak(q.say||q.ans)});
+  }
+ }
+ render();window.scrollTo(0,0);
+}
+
+/* ============ لعبة التوصيل ============ */
+function runPairs(id,title,mk,order){
+ const items=mk(),n=items.length;let sel=null,matched=0,mistakes=0;
+ const L=order?items.map((x,i)=>({i,t:x.l,en:x.en})):shuffle(items.map((x,i)=>({i,t:x.l,en:x.en}))),R=order?order.map(i=>({i,t:items[i].r,en:items[i].enR})):shuffle(items.map((x,i)=>({i,t:x.r,en:x.enR})));
+ app.innerHTML=`<div class="top"><button class="back" id="bk">🏠</button><div class="bar"><i id="pb" style="width:0%"></i></div><b id="pc">0/${n}</b></div><div class="card"><span class="tag">${title}</span><div class="ar" style="margin-top:10px">اضغطي على السؤال ثم على جوابه</div><div class="pairs"><div class="pcol" id="cl">${L.map(x=>`<button class="pb ${x.en?'en2':''}" data-s="l" data-i="${x.i}">${x.t}</button>`).join('')}</div><div class="pcol" id="cr">${R.map(x=>`<button class="pb ${x.en?'en2':''}" data-s="r" data-i="${x.i}">${x.t}</button>`).join('')}</div></div><div class="fb" id="fb"></div></div>`;
+ document.getElementById('bk').onclick=home;
+ app.querySelectorAll('.pb').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('done'))return;
+  if(!sel){sel=b;b.classList.add('sel');if(b.dataset.s==='l')speak(items[b.dataset.i].say);return}
+  if(sel===b){b.classList.remove('sel');sel=null;return}
+  if(sel.dataset.s===b.dataset.s){sel.classList.remove('sel');sel=b;b.classList.add('sel');return}
+  if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done')});beep(true);speak(items[b.dataset.i].say);matched++;
+   document.getElementById('pb').style.width=(matched/n*100)+'%';document.getElementById('pc').textContent=matched+'/'+n;sel=null;
+   if(matched===n)setTimeout(()=>finish(id,title,Math.max(0,n-mistakes),n,()=>runPairs(id,title,mk)),700)}
+  else{mistakes++;beep(false);const a=sel,c=b;[a,c].forEach(x=>{x.classList.remove('sel');x.classList.add('wrong')});setTimeout(()=>[a,c].forEach(x=>x.classList.remove('wrong')),400);sel=null}
+ });
+ window.scrollTo(0,0);
+}
+
+/* ============ شاشة النهاية ============ */
+function finish(id,title,good,total,again){
+ const pct=good/total,s=pct>=.9?3:pct>=.6?2:1;
+ save[id]=Math.max(save[id]||0,s);persist();confetti(46);
+ const msg=s===3?'ممتاااز! أنتِ بطلة 🥳':s===2?'حلو كثير! بقي القليل 💪':'محاولة جميلة! عيدي مرة ثانية وبتتحسنين 🌱';
+ app.innerHTML=`<div class="card end"><div class="emoji">${s===3?'🏆':s===2?'🎖️':'🌟'}</div><h2>${msg}</h2><div class="stars">${stars(s)}</div><p>النتيجة: <b>${good}</b> من <b>${total}</b> من أول مرة</p><button class="go" id="ag">العبي مرة ثانية 🔁</button><button class="go sec" id="hm">القائمة الرئيسية 🏠</button></div>`;
+ document.getElementById('ag').onclick=again;document.getElementById('hm').onclick=home;window.scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>
