@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لعبة الإنجليزي – بيتي الجديد 🏠</title>
+<meta name="claude:search" content="Arabic educational English game for kids about houses and buildings. Players study vocabulary with pictures and sound, then play matching, fill-in-the-blank, spelling and grammar (will vs going to) levels and a final test. Soft pastel colorful design, similar to a school quiz app.">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg1:#eef2ff;--bg2:#fdf2f8;--ink:#2d3050;--mut:#6b6f8f;--pri:#6c63ff;--pri2:#8f88ff;--ok:#2fbf8f;--okbg:#e6f8f1;--bad:#f0616d;--badbg:#fdecee;--card:#fff;--soft:#f4f5ff;--line:#dfe3ff}
@@ -222,45 +223,32 @@ const mkBuild=()=>pickN(BUILD,8).map(w=>({type:'build',tag:'ركّب الكلم�
 const mkFinal=()=>{const pool=[...mkFill(),...mkPic(),...mkQAmc(),...mkOpp(),...mkGr(),...mkVoc(),...mkOrt()];return pickN(pool,20).map(q=>({...q,tag:'الاختبار الكبير 🏆'}))};
 
 /* ============ المراحل ============ */
+const wordGrid=ns=>'<div class="wgrid">'+ns.map(n=>{const w=G(n);return `<button class="wc" data-say="${w.e}"><div class="e1">${w.i}</div><span class="w1">${w.e}</span><div class="p1">${w.p}</div><div class="a1">${w.a}</div></button>`}).join('')+'</div>';
+const sentList=(a,b)=>SENT.slice(a,b).map(([e,ar])=>`<button class="sent" data-say="${e.replace('→','')}"><span style="font-size:24px">🔊</span><span class="t"><span class="en">${e}</span><span class="a">${ar}</span></span></button>`).join('');
+const RULE_NOW=`<div class="rule"><b>will</b> = قرار سريع أو عرض مساعدة (الآن)<ul><li>I <b class="en">will</b> take you to the hospital <b class="en">right now</b>.</li><li>الكلمة السرّية: <span class="en">right now</span></li></ul></div>`;
+const RULE_PLAN=`<div class="rule"><b>is / am / are going to</b> = خطة (غدًا، بعد المدرسة)<ul><li>He <b class="en">is going to</b> play basketball <b class="en">tomorrow</b>.</li><li>الكلمات السرّية: <span class="en">tomorrow</span> ، <span class="en">after school</span></li></ul></div>`;
+const RULE_VERB=`<div class="rule"><b>بعد will وبعد going to</b> نكتب الفعل كما هو بدون تغيير<ul><li>I will <b class="en">order</b> (ليس orders ولا ordered)</li><li>She is going to <b class="en">come</b> (ليس comes ولا came)</li></ul></div>`;
+const RULE_Q=`<div class="rule"><b>كلمة بداية السؤال تدلّك على الجواب</b><ul><li><span class="en">Who</span> = من ← شخص (An architect)</li><li><span class="en">What</span> = ماذا ← شيء (Concrete and steel)</li><li><span class="en">Do you...?</span> ← Yes أو No</li></ul></div>`;
+const H=t=>`<div class="sec-t">${t}</div>`;
 const LEVELS=[
-{id:'learn',ic:'📖',t:'ذاكر أولاً',run:()=>learn()},
-{id:'words',ic:'🔗',t:'وصّل الكلمة بمعناها',run:()=>runPairs('words','وصّل الكلمة بمعناها',()=>pickN(W.filter(w=>w.e!=='Wi-Fi'),6).map(w=>({l:w.e,r:w.a,en:true,say:w.e})))},
-{id:'voc',ic:'🖼️',t:'ما اسم الصورة؟',run:()=>runQuiz('voc','ما اسم الصورة؟',mkVoc)},
-{id:'fill',ic:'✏️',t:'املأ الفراغ',run:()=>runQuiz('fill','املأ الفراغ',mkFill)},
-{id:'pic',ic:'🧩',t:'الجملة والصورة',run:()=>runQuiz('pic','الجملة والصورة',mkPic)},
-{id:'qa',ic:'💬',t:'وصّل السؤال بالجواب',run:()=>runPairs('qa','وصّل السؤال بالجواب',()=>QA.map(x=>({l:x[0],r:x[2],en:true,enR:true,say:x[0]+' '+x[2]})))},
-{id:'qa2',ic:'🗣️',t:'سؤال وجواب (اختيار)',run:()=>runQuiz('qa2','سؤال وجواب',mkQAmc)},
-{id:'opp',ic:'↔️',t:'عكس الكلمة',run:()=>runQuiz('opp','عكس الكلمة',mkOpp)},
-{id:'gr',ic:'⏰',t:'will أو going to',run:()=>runQuiz('gr','will أو going to',mkGr)},
-{id:'ort',ic:'🔤',t:'الحرف الناقص',run:()=>runQuiz('ort','الحرف الناقص',mkOrt)},
-{id:'build',ic:'🧱',t:'ركّب الكلمة',run:()=>runQuiz('build','ركّب الكلمة',mkBuild)},
-{id:'final',ic:'🏆',t:'الاختبار الكبير',big:true,run:()=>runQuiz('final','الاختبار الكبير',mkFinal)}
+{id:'g1',ic:'✏️',t:'املأ الفراغ',sub:'الورقة 1',study:()=>H('🏠 الكلمات الخمس')+wordGrid(['entrance','materials','key','architect','measurements'])+H('💬 معنى كل كلمة')+sentList(0,5),start:()=>runQuiz('g1','املأ الفراغ',mkFill)},
+{id:'g2',ic:'🧩',t:'الجملة والصورة',sub:'الورقة 2',study:()=>H('🛋️ كلمات الصور')+wordGrid(['fridge','oven','mat','bed','cushion','shelf','glass','wood','builders'])+H('💬 الجمل')+sentList(5,9),start:()=>runQuiz('g2','الجملة والصورة',mkPic)},
+{id:'g3',ic:'💬',t:'وصّل السؤال بالجواب',sub:'الورقة 3',study:()=>H('💬 الأسئلة والأجوبة')+sentList(9,13)+RULE_Q+H('🏗️ كلمات مهمة')+wordGrid(['architect','concrete','steel','garden','builders']),start:()=>runPairs('g3','وصّل السؤال بالجواب',()=>QA.map(x=>({l:x[0],r:x[2],en:true,enR:true,say:x[0]+' '+x[2]})))},
+{id:'g4',ic:'↔️',t:'عكس الكلمة',sub:'الورقة 4',study:()=>H('↔️ كل كلمة وعكسها')+wordGrid(['new','old','small','big','empty','full','different','same']),start:()=>runQuiz('g4','عكس الكلمة',mkOpp)},
+{id:'g5',ic:'⭐',t:'القواعد والكلمات والإملاء',sub:'الورقة 5',study:()=>H('✍️ قواعد سهلة')+RULE_NOW+RULE_PLAN+RULE_VERB+sentList(13,17)+H('🖼️ كلمات الصور')+wordGrid(['Wi-Fi','racoon','stairs','stadium','haunted'])+H('🔤 كلمات الحروف الناقصة')+wordGrid(['screen','layout','slide','gate','corner','shelf','oven'])+'<div class="rule"><b>ملاحظة</b>: كتبنا racoon كما هي في ورقة الاختبار، وكتابتها الصحيحة عادةً raccoon.</div>',start:()=>runQuiz('g5','القواعد والكلمات والإملاء',()=>[...mkGr(),...mkVoc(),...mkOrt()])}
 ];
+function openGame(i){
+ const l=LEVELS[i];
+ app.innerHTML=`<div class="top"><button class="back" id="bk">🏠 الرئيسية</button></div><div class="hero" style="padding-top:0"><h1>${l.ic} ${l.t}</h1><p>ذاكري أول، واضغطي على أي بطاقة لتسمعي 🔊</p></div>${l.study()}<button class="go" id="st">ابدئي اللعب 🎮</button>`;
+ document.getElementById('bk').onclick=home;document.getElementById('st').onclick=l.start;window.scrollTo(0,0);
+}
 function home(){
  const tot=Object.values(save).reduce((a,b)=>a+b,0);
- app.innerHTML=`<div class="hero"><div class="mascot">🦉</div><h1>بيتي الجديد 🏠</h1><p>العب وتعلّم، وبكرة بتنجحين بإذن الله!</p><div class="total">⭐ نجومك: ${tot} من ${LEVELS.length*3}</div></div>
- <div class="grid">${LEVELS.map((l,i)=>`<button class="lvl ${l.big?'big':''}" data-i="${i}"><div class="ic">${l.ic}</div><div class="no">${l.big?'التحدي الأخير':'المرحلة '+(i+1)}</div><div class="tt">${l.t}</div><div class="st">${l.id==='learn'?'':stars(save[l.id]||0)}</div></button>`).join('')}</div>
- <p class="note">رتّب المراحل من الأولى للأخيرة. اضغط 🔊 لتسمع النطق بالإنجليزي.</p>`;
- app.querySelectorAll('.lvl').forEach(b=>b.onclick=()=>LEVELS[b.dataset.i].run());
+ app.innerHTML=`<div class="hero"><div class="mascot">🦉</div><h1>بيتي الجديد 🏠</h1><p>٥ ألعاب بنفس ترتيب الورقة. العبي واحدة واحدة!</p><div class="total">⭐ نجومك: ${tot} من ${LEVELS.length*3}</div></div>
+ <div class="grid" style="grid-template-columns:1fr">${LEVELS.map((l,i)=>`<button class="lvl" data-i="${i}" style="display:flex;align-items:center;gap:14px;text-align:right;padding:14px 18px"><span class="ic">${l.ic}</span><span style="flex:1"><span class="no" style="display:block">اللعبة ${i+1} • ${l.sub}</span><span class="tt">${l.t}</span></span><span class="st">${stars(save[l.id]||0)}</span></button>`).join('')}</div>
+ <p class="note">اضغطي 🔊 لتسمعي النطق بالإنجليزي.</p>`;
+ app.querySelectorAll('.lvl').forEach(b=>b.onclick=()=>openGame(+b.dataset.i));
  window.scrollTo(0,0);
-}
-
-/* ============ صفحة المذاكرة ============ */
-function learn(){
- let h=`<div class="top"><button class="back" id="bk">🏠 الرئيسية</button></div>
- <div class="hero" style="padding-top:0"><h1>📖 ذاكر أولاً</h1><p>اضغطي على أي بطاقة لتسمعي الكلمة 🔊</p></div>`;
- GROUPS.forEach(([t,ws])=>{h+=`<div class="sec-t">${t}</div><div class="wgrid">`+ws.map(n=>{const w=G(n);return `<button class="wc" data-say="${w.e}"><div class="e1">${w.i}</div><span class="w1">${w.e}</span><div class="p1">${w.p}</div><div class="a1">${w.a}</div></button>`}).join('')+'</div>'});
- h+=`<div class="sec-t">💬 الجمل المهمة</div>`+SENT.map(([e,a])=>`<button class="sent" data-say="${e.replace('→','')}"><span style="font-size:24px">🔊</span><span class="t"><span class="en">${e}</span><span class="a">${a}</span></span></button>`).join('');
- h+=`<div class="sec-t">✍️ قواعد سهلة</div>
- <div class="rule"><b>will</b> = قرار سريع أو عرض مساعدة (الآن)<ul><li>I <b class="en">will</b> take you to the hospital <b class="en">right now</b>.</li><li>الكلمة السرّية: <span class="en">right now</span> أو أي شيء يحدث فورًا</li></ul></div>
- <div class="rule"><b>is / am / are going to</b> = خطة (غدًا، بعد المدرسة)<ul><li>He <b class="en">is going to</b> play basketball <b class="en">tomorrow</b>.</li><li>الكلمات السرّية: <span class="en">tomorrow</span> ، <span class="en">after school</span></li></ul></div>
- <div class="rule"><b>بعد will وبعد going to</b> نكتب الفعل كما هو بدون تغيير<ul><li>I will <b class="en">order</b> (ليس orders ولا ordered)</li><li>She is going to <b class="en">come</b> (ليس comes ولا came)</li></ul></div>
- <div class="rule"><b>كلمة بداية السؤال تدلّك على الجواب</b><ul><li><span class="en">Who</span> = من ← شخص (An architect)</li><li><span class="en">What</span> = ماذا ← شيء (Concrete and steel)</li><li><span class="en">Do you...?</span> ← Yes أو No</li></ul></div>
- <div class="rule"><b>ملاحظة</b>: كتبنا racoon كما هي في ورقة الاختبار. وكتابتها الصحيحة عادةً raccoon.</div>
- <button class="go" id="st">ابدئي اللعب 🎮</button>`;
- app.innerHTML=h;document.getElementById('bk').onclick=home;
- document.getElementById('st').onclick=()=>LEVELS[1].run();
- save.learn=3;persist();window.scrollTo(0,0);
 }
 
 /* ============ محرك الاختبارات ============ */
